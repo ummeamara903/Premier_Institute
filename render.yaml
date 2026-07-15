@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: premier-institute
+    runtime: python
+
+    buildCommand: "./build.sh"
+
+    startCommand: "gunicorn config.wsgi:application"
+
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.1"
