@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home - Premier Institute{% endblock %}
+{% block content %}
+
+<section class="relative bg-navy overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.08]" style="background-image:radial-gradient(circle at 80% 20%, white 1px, transparent 1px); background-size:26px 26px;"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center relative">
+    <div>
+      <p class="text-gold text-xs font-semibold tracking-widest uppercase mb-4">Your Future. Our Commitment.</p>
+      <h1 class="font-display text-4xl md:text-5xl font-semibold text-white leading-tight">Excellence in Nursing & Contemporary Sciences</h1>
+      <p class="mt-5 text-white/70 text-lg max-w-lg">Compassion, commitment and care — hands-on training in Nursing, Medical Technology, IT and Allied Health, taught by experienced faculty in Lahore.</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="{% url 'admissions:apply' %}" class="bg-gold hover:bg-gold-light text-navy font-semibold px-7 py-3.5 rounded-full transition">Apply Now</a>
+        <a href="{% url 'courses:list' %}" class="border border-white/30 text-white font-semibold px-7 py-3.5 rounded-full hover:bg-white/10 transition">Explore Courses</a>
+      </div>
+      <div class="mt-10 flex gap-8 text-white/80 text-sm">
+        <div><span class="block text-2xl font-display text-gold">7+</span>Programs Offered</div>
+        <div><span class="block text-2xl font-display text-gold">100%</span>Practical Training</div>
+        <div><span class="block text-2xl font-display text-gold">Free</span>Transport & Scholarships</div>
+      </div>
+    </div>
+
+   <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[4/3] bg-navy-800">
+    <img
+        src="{% static 'images/campus.jpeg' %}"
+        alt="Premier Institute Campus"
+        class="w-full h-full object-cover"
+    >
+</div>
+  </div>
+</section>
+
+<!-- Director's Message -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-3 gap-10 items-center">
+
+      <!-- Director Image -->
+      <div class="flex justify-center">
+        <div class="w-80 h-100 rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-slate-100">
+          <!-- Replace with director image -->
+          <img src="/static/images/3.jpg"
+               alt="Director"
+               class="w-full h-full object-cover">
+
+          <!-- If you don't have an image yet, use this instead -->
+          <!--
+          <div class="w-full h-full flex items-center justify-center text-gray-400">
+              Director Photo
+          </div>
+          -->
+        </div>
+      </div>
+
+      <!-- Director Message -->
+      <div class="lg:col-span-2">
+        <span class="inline-block text-gold font-semibold uppercase tracking-wider text-sm mb-3">
+          Director's Message
+        </span>
+
+        <h2 class="font-display text-3xl font-semibold text-navy mb-5">
+          Welcome to Premier Institute
+        </h2>
+
+        <p class="text-ink/70 leading-8 mb-4">
+          At Premier Institute, we believe education is the foundation of a
+          successful future. Our mission is to provide quality education,
+          practical training, and professional development that empower students
+          to excel in healthcare, information technology, and other emerging
+          fields.
+        </p>
+
+        <p class="text-ink/70 leading-8 mb-4">
+          We are committed to creating an environment where students gain
+          knowledge, confidence, and real-world skills through experienced
+          faculty, modern learning resources, and hands-on training. Our goal is
+          to prepare graduates who are ready to contribute positively to society
+          and succeed in their professional careers.
+        </p>
+
+        <p class="text-ink/70 leading-8">
+          We warmly welcome you to join the Premier Institute family and take
+          the first step toward achieving your dreams.
+        </p>
+
+        <div class="mt-8 border-l-4 border-gold pl-5">
+          <h4 class="font-display text-xl font-semibold text-navy">
+            Director, Premier Institute
+          </h4>
+          <p class="text-sm text-gray-500">
+            Excellence • Integrity • Innovation
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="grid sm:grid-cols-3 gap-6 text-center">
+    <div class="p-6 rounded-2xl border border-slate-100 shadow-sm">
+      <h3 class="font-display text-lg text-navy font-semibold mb-1">Compassion</h3>
+      <p class="text-sm text-ink/60">Care-centered training for every student.</p>
+    </div>
+    <div class="p-6 rounded-2xl border border-slate-100 shadow-sm">
+      <h3 class="font-display text-lg text-navy font-semibold mb-1">Commitment</h3>
+      <p class="text-sm text-ink/60">Dedicated faculty and modern facilities.</p>
+    </div>
+    <div class="p-6 rounded-2xl border border-slate-100 shadow-sm">
+      <h3 class="font-display text-lg text-navy font-semibold mb-1">Care</h3>
+      <p class="text-sm text-ink/60">Guidance toward real career outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-slate-50 py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between mb-8">
+      <h2 class="font-display text-2xl md:text-3xl font-semibold text-navy">
+        Featured Programs
+      </h2>
+
+      <a href="{% url 'courses:list' %}"
+         class="text-sm font-semibold text-navy hover:text-gold">
+        View all →
+      </a>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      {% for course in featured_courses %}
+
+      <a href="{% url 'courses:detail' course.slug %}"
+         class="block bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition duration-300 overflow-hidden">
+
+        <!-- Updated Image Section -->
+        {% if course.image %}
+            <div class="overflow-hidden">
+                <img
+                    src="{{ course.image.url }}"
+                    alt="{{ course.title }}"
+                    class="w-full h-52 object-cover transition-transform duration-300 hover:scale-105">
+            </div>
+        {% else %}
+            <div class="h-52 bg-slate-100 flex items-center justify-center text-gray-400 text-sm">
+                No Image Available
+            </div>
+        {% endif %}
+
+        <div class="p-5">
+          <p class="text-xs text-gold font-semibold uppercase tracking-wide">
+            {{ course.get_category_display }}
+          </p>
+
+          <h3 class="font-display text-lg text-navy font-semibold mt-1">
+            {{ course.title }}
+          </h3>
+
+          <p class="text-sm text-ink/60 mt-1">
+            {{ course.duration }}
+          </p>
+        </div>
+
+      </a>
+
+      {% empty %}
+      <p class="text-ink/50 text-sm col-span-3">
+        Courses will appear here once added by the admin.
+      </p>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <h2 class="font-display text-2xl md:text-3xl font-semibold text-navy mb-8">
+    Latest Notices
+  </h2>
+
+  <div class="space-y-3">
+    {% for notice in latest_notices %}
+    <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-100">
+      <span class="text-xs font-semibold text-gold whitespace-nowrap">
+        {{ notice.published_at|date:"M d" }}
+      </span>
+
+      <p class="text-sm text-ink/80">
+        {{ notice.title }}
+      </p>
+    </div>
+    {% empty %}
+    <p class="text-ink/50 text-sm">
+      No notices published yet.
+    </p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bg-navy py-16">
+  <div class="max-w-3xl mx-auto text-center px-4">
+    <h2 class="font-display text-2xl md:text-3xl font-semibold text-white">
+      Build Your Future With Us
+    </h2>
+
+    <p class="text-white/70 mt-3">
+      Admissions are open — start your journey toward a rewarding healthcare or technology career.
+    </p>
+
+    <a href="{% url 'admissions:apply' %}"
+       class="inline-block mt-7 bg-gold hover:bg-gold-light text-navy font-semibold px-8 py-3.5 rounded-full transition">
+      Join Now
+    </a>
+  </div>
+</section>
+
+{% endblock %}

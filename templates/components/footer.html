@@ -1,0 +1,43 @@
+<footer class="bg-navy text-white/80 mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-10 h-10 rounded-full bg-gold flex items-center justify-center font-display font-bold text-navy">PI</span>
+        <span class="font-display text-white text-lg">Premier Institute</span>
+      </div>
+      <p class="text-sm leading-relaxed">Compassion, commitment and care — training the next generation of nurses, technologists and healthcare professionals in Lahore.</p>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Explore</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="{% url 'website:about' %}" class="hover:text-gold transition">About Us</a></li>
+        <li><a href="{% url 'courses:list' %}" class="hover:text-gold transition">Courses</a></li>
+        <li><a href="{% url 'website:facilities' %}" class="hover:text-gold transition">Facilities</a></li>
+        <li><a href="{% url 'gallery:list' %}" class="hover:text-gold transition">Gallery</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Admissions</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="{% url 'admissions:apply' %}" class="hover:text-gold transition">Apply Now</a></li>
+        <li><a href="{% url 'notices:list' %}" class="hover:text-gold transition">Notices</a></li>
+        <li><a href="{% url 'accounts:login' %}" class="hover:text-gold transition">Student / Teacher Login</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Contact</h3>
+      <ul class="space-y-2 text-sm">
+        <li>Suwa Gajjumatta Stop, Main Ferozpur Road, Lahore</li>
+        <li>+92 301 4033331</li>
+        <li>+92 301 4033332</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 py-5 text-center text-xs text-white/50">
+    &copy; {% now "Y" %} Premier Institute of Nursing & Contemporary Sciences. All rights reserved.
+  </div>
+</footer>

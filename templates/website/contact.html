@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Contact Us - Premier Institute{% endblock %}
+{% block content %}
+{% include "components/hero.html" with eyebrow="Get in Touch" title="Contact Us" subtitle="Questions about admissions or programs? Send us a message." %}
+
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid md:grid-cols-2 gap-12">
+  <div>
+    <h2 class="font-display text-xl font-semibold text-navy mb-4">Send a Message</h2>
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      {% for field in form %}
+      <div>
+        <label class="block text-sm font-medium text-ink/70 mb-1">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<p class="text-xs text-red-600 mt-1">{{ field.errors|striptags }}</p>{% endif %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="bg-navy hover:bg-navy-800 text-white font-semibold px-7 py-3 rounded-full transition">Send Message</button>
+    </form>
+  </div>
+
+  <div>
+    <h2 class="font-display text-xl font-semibold text-navy mb-4">Visit Us</h2>
+    <div class="space-y-3 text-sm text-ink/70">
+      <p>Suwa Gajjumatta Stop, Main Ferozpur Road, Lahore</p>
+      <p>+92 301 4033331</p>
+      <p>+92 301 4033332</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  input[type=text], input[type=email], textarea {
+    width: 100%; border: 1px solid #E2E8F0; border-radius: 0.75rem; padding: 0.65rem 1rem; font-size: 0.9rem;
+  }
+  input:focus, textarea:focus { outline: 2px solid #C89B3C; border-color: transparent; }
+</style>
+{% endblock %}

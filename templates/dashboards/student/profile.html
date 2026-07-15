@@ -1,0 +1,15 @@
+{% extends "dashboards/dashboard_base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+{% block dashboard_content %}
+<div class="bg-white rounded-2xl border border-slate-100 p-6 max-w-xl">
+  <dl class="space-y-4 text-sm">
+    <div class="flex justify-between border-b border-slate-100 pb-3"><dt class="text-ink/50">Full Name</dt><dd class="font-medium text-navy">{{ request.user.get_full_name }}</dd></div>
+    <div class="flex justify-between border-b border-slate-100 pb-3"><dt class="text-ink/50">Roll Number</dt><dd class="font-medium text-navy">{{ profile.roll_number }}</dd></div>
+    <div class="flex justify-between border-b border-slate-100 pb-3"><dt class="text-ink/50">Course</dt><dd class="font-medium text-navy">{{ profile.course.title|default:"—" }}</dd></div>
+    <div class="flex justify-between border-b border-slate-100 pb-3"><dt class="text-ink/50">Father Name</dt><dd class="font-medium text-navy">{{ profile.father_name|default:"—" }}</dd></div>
+    <div class="flex justify-between border-b border-slate-100 pb-3"><dt class="text-ink/50">Admission Date</dt><dd class="font-medium text-navy">{{ profile.admission_date|default:"—" }}</dd></div>
+    <div class="flex justify-between"><dt class="text-ink/50">Phone</dt><dd class="font-medium text-navy">{{ profile.phone|default:"—" }}</dd></div>
+  </dl>
+</div>
+{% endblock %}

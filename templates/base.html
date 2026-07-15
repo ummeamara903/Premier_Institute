@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Premier Institute of Nursing & Contemporary Sciences{% endblock %}</title>
+<meta name="description" content="Premier Institute of Nursing & Contemporary Sciences, Lahore — Nursing, Medical Technology, IT & Allied Health programs.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { DEFAULT: '#0B1E3D', 800: '#132A52', 700: '#1B3766' },
+          gold: { DEFAULT: '#C89B3C', light: '#E4C978' },
+          ink: '#1F2937',
+        },
+        fontFamily: {
+          display: ['"Fraunces"', 'serif'],
+          body: ['"Public Sans"', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: 'Public Sans', sans-serif; }
+  h1, h2, h3, .font-display { font-family: 'Fraunces', serif; }
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body class="bg-white text-ink antialiased">
+
+{% include "components/navbar.html" %}
+{% include "components/alerts.html" %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+{% include "components/footer.html" %}
+
+</body>
+</html>

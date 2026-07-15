@@ -1,0 +1,57 @@
+{% extends "dashboards/dashboard_base.html" %}
+{% block title %}Mark Attendance{% endblock %}
+{% block page_title %}Mark Attendance{% endblock %}
+{% block dashboard_content %}
+
+<form method="get" class="flex flex-wrap gap-3 items-end mb-6">
+  <div>
+    <label class="block text-xs text-ink/50 mb-1">Course</label>
+    <select name="course" class="border border-slate-200 rounded-lg px-3 py-2 text-sm" onchange="this.form.submit()">
+      <option value="">All courses</option>
+      {% for course in courses %}
+      <option value="{{ course.id }}" {% if request.GET.course == course.id|stringformat:"s" %}selected{% endif %}>{{ course.title }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="block text-xs text-ink/50 mb-1">Date</label>
+    <input type="date" name="date" value="{{ selected_date }}" class="border border-slate-200 rounded-lg px-3 py-2 text-sm" onchange="this.form.submit()">
+  </div>
+</form>
+
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="date" value="{{ selected_date }}">
+  <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-50 text-ink/50 text-xs uppercase">
+        <tr>
+          <th class="text-left px-5 py-3">Roll No.</th>
+          <th class="text-left px-5 py-3">Name</th>
+          <th class="text-left px-5 py-3">Course</th>
+          <th class="text-left px-5 py-3">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student in students %}
+        <tr class="border-t border-slate-100">
+          <td class="px-5 py-3">{{ student.roll_number }}</td>
+          <td class="px-5 py-3">{{ student.user.get_full_name }}</td>
+          <td class="px-5 py-3">{{ student.course.title|default:"—" }}</td>
+          <td class="px-5 py-3">
+            <input type="hidden" name="student_id" value="{{ student.id }}">
+            <label class="mr-4 text-sm"><input type="radio" name="status_{{ student.id }}" value="PRESENT" checked> Present</label>
+            <label class="text-sm"><input type="radio" name="status_{{ student.id }}" value="ABSENT"> Absent</label>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="px-5 py-6 text-center text-ink/50">No students found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if students %}
+  <button type="submit" class="mt-5 bg-gold hover:bg-gold-light text-navy font-semibold px-7 py-3 rounded-full transition">Save Attendance</button>
+  {% endif %}
+</form>
+{% endblock %}

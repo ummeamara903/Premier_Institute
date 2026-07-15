@@ -1,0 +1,29 @@
+{% extends "dashboards/dashboard_base.html" %}
+{% block title %}Admin Overview{% endblock %}
+{% block page_title %}Admin Overview{% endblock %}
+{% block dashboard_content %}
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+  <div class="bg-white rounded-2xl border border-slate-100 p-5">
+    <p class="text-xs text-ink/50 uppercase tracking-wide">Students</p>
+    <p class="font-display text-3xl text-navy font-semibold mt-1">{{ total_students }}</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-100 p-5">
+    <p class="text-xs text-ink/50 uppercase tracking-wide">Teachers</p>
+    <p class="font-display text-3xl text-navy font-semibold mt-1">{{ total_teachers }}</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-100 p-5">
+    <p class="text-xs text-ink/50 uppercase tracking-wide">Active Courses</p>
+    <p class="font-display text-3xl text-navy font-semibold mt-1">{{ total_courses }}</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-100 p-5">
+    <p class="text-xs text-ink/50 uppercase tracking-wide">Pending Admissions</p>
+    <p class="font-display text-3xl text-gold font-semibold mt-1">{{ pending_admissions }}</p>
+  </div>
+</div>
+
+<div class="bg-white rounded-2xl border border-slate-100 p-6">
+  <h2 class="font-display text-lg text-navy font-semibold mb-3">Manage Content</h2>
+  <p class="text-sm text-ink/60 mb-4">Courses, admissions, students, teachers, gallery and notices are all managed through the Django admin panel.</p>
+  <a href="/admin/" class="inline-block bg-navy hover:bg-navy-800 text-white font-semibold px-6 py-2.5 rounded-full transition text-sm">Open Admin Panel</a>
+</div>
+{% endblock %}

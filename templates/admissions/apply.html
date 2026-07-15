@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Apply for Admission - Premier Institute{% endblock %}
+{% block content %}
+{% include "components/hero.html" with eyebrow="Admissions Open" title="Apply Now" subtitle="Fill in your details below to start your application." %}
+
+<section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <form method="post" enctype="multipart/form-data" class="space-y-4">
+    {% csrf_token %}
+    {% for field in form %}
+    <div>
+      <label class="block text-sm font-medium text-ink/70 mb-1">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+      {{ field }}
+      {% if field.errors %}<p class="text-xs text-red-600 mt-1">{{ field.errors|striptags }}</p>{% endif %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="w-full bg-gold hover:bg-gold-light text-navy font-semibold px-7 py-3.5 rounded-full transition">Submit Application</button>
+  </form>
+</section>
+
+<style>
+  input[type=text], input[type=email], input[type=file], textarea, select {
+    width: 100%; border: 1px solid #E2E8F0; border-radius: 0.75rem; padding: 0.65rem 1rem; font-size: 0.9rem; background: white;
+  }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #C89B3C; border-color: transparent; }
+</style>
+{% endblock %}

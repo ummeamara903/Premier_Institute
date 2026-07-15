@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us - Premier Institute{% endblock %}
+
+{% block content %}
+
+{% include "components/hero.html" with eyebrow="About Us" title="Our Story & Mission" subtitle="Building healthcare and technology professionals rooted in compassion, commitment and care." %}
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+    <!-- About -->
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+        <div>
+            <h2 class="font-display text-3xl font-semibold text-navy mb-5">
+                Who We Are
+            </h2>
+
+            <p class="text-ink/70 leading-8">
+                Premier Institute of Nursing & Contemporary Sciences is a
+                Lahore-based institute dedicated to producing competent,
+                compassionate, and industry-ready professionals.
+            </p>
+
+            <p class="text-ink/70 leading-8 mt-4">
+                We offer FSc-level and diploma programs in Nursing,
+                Allied Health Sciences, Medical Technologies,
+                Computer Science & IT, Graphic Designing,
+                Media Production, and Hospitality & Tourism Management.
+            </p>
+        </div>
+
+        <div>
+            <h2 class="font-display text-3xl font-semibold text-navy mb-5">
+                Our Mission
+            </h2>
+
+            <p class="text-ink/70 leading-8">
+                Our mission is to prepare students for successful careers by
+                combining academic excellence with practical training in
+                state-of-the-art laboratories, modern classrooms,
+                and real-world learning environments.
+            </p>
+
+            <p class="text-ink/70 leading-8 mt-4">
+                We strive to nurture confident professionals who serve society
+                with knowledge, integrity, and compassion.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Core Values -->
+    <div class="text-center mt-20">
+
+        <span class="text-gold uppercase tracking-[0.25em] text-sm font-semibold">
+            OUR CORE VALUES
+        </span>
+
+        <h2 class="font-display text-4xl font-bold text-navy mt-3">
+            Compassion, Commitment & Care
+        </h2>
+
+        <p class="text-ink/60 mt-4 max-w-2xl mx-auto leading-7">
+            These three values define every classroom, laboratory,
+            and interaction at Premier Institute. They guide how we
+            educate, support, and inspire our students.
+        </p>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 mt-14">
+
+        <!-- Compassion -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+
+            <img src="{% static 'images/about/compassion.jpeg' %}"
+                 alt="Compassion"
+                 class="w-full h-64 object-cover">
+
+            <div class="p-7">
+
+                <h3 class="font-display text-2xl font-semibold text-navy text-center">
+                    Compassion
+                </h3>
+
+                <p class="text-ink/70 text-center mt-4 leading-7">
+                    We believe every student deserves kindness,
+                    encouragement, and equal opportunities to grow into
+                    a confident healthcare and technology professional.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Commitment -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+
+            <img src="{% static 'images/about/commitment.jpeg' %}"
+                 alt="Commitment"
+                 class="w-full h-64 object-cover">
+
+            <div class="p-7">
+
+                <h3 class="font-display text-2xl font-semibold text-navy text-center">
+                    Commitment
+                </h3>
+
+                <p class="text-ink/70 text-center mt-4 leading-7">
+                    Our experienced faculty are committed to delivering
+                    quality education through modern teaching methods,
+                    practical learning, and continuous mentorship.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Care -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+
+            <img src="{% static 'images/about/care.png' %}"
+                 alt="Care"
+                 class="w-full h-64 object-cover">
+
+            <div class="p-7">
+
+                <h3 class="font-display text-2xl font-semibold text-navy text-center">
+                    Care
+                </h3>
+
+                <p class="text-ink/70 text-center mt-4 leading-7">
+                    We foster a supportive learning environment where
+                    students feel valued, respected, and empowered to
+                    achieve their personal and professional goals.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "dashboards/dashboard_base.html" %}
+{% block title %}Notices{% endblock %}
+{% block page_title %}Notices{% endblock %}
+{% block dashboard_content %}
+<div class="space-y-4 max-w-2xl">
+  {% for notice in notices %}
+  <div class="bg-white rounded-2xl border border-slate-100 p-5">
+    <p class="text-xs text-gold font-semibold mb-1">{{ notice.published_at|date:"F d, Y" }}</p>
+    <h3 class="font-display text-navy font-semibold">{{ notice.title }}</h3>
+    <p class="text-sm text-ink/70 mt-2 whitespace-pre-line">{{ notice.body }}</p>
+  </div>
+  {% empty %}
+  <p class="text-ink/50 text-sm">No notices yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

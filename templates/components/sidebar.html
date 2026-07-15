@@ -1,0 +1,23 @@
+{% comment %} Usage: {% include "components/sidebar.html" with links=sidebar_links %} links = list of (label, url_name, icon_svg_or_none) {% endcomment %}
+<aside class="w-64 shrink-0 bg-navy text-white/85 min-h-screen hidden md:flex md:flex-col">
+  <div class="flex items-center gap-3 px-6 py-6 border-b border-white/10">
+    <span class="w-10 h-10 rounded-full bg-gold flex items-center justify-center font-display font-bold text-navy">PI</span>
+    <span class="font-display text-white text-base leading-tight">Premier<br>Institute</span>
+  </div>
+
+  <nav class="flex-1 px-3 py-6 space-y-1 text-sm">
+    {% for label, url_name in links %}
+      <a href="{% url url_name %}" class="block px-4 py-2.5 rounded-lg hover:bg-white/10 hover:text-gold transition {% if request.resolver_match.url_name == url_name|slice:'-999:' %}bg-white/10 text-gold{% endif %}">
+        {{ label }}
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="px-3 py-6 border-t border-white/10">
+    <a href="{% url 'website:home' %}" class="block px-4 py-2.5 rounded-lg text-sm hover:bg-white/10 transition">&larr; Back to Website</a>
+    <form method="post" action="{% url 'accounts:logout' %}" class="mt-1">
+      {% csrf_token %}
+      <button type="submit" class="w-full text-left px-4 py-2.5 rounded-lg text-sm text-red-300 hover:bg-white/10 transition">Logout</button>
+    </form>
+  </div>
+</aside>

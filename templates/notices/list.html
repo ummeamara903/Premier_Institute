@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Notices - Premier Institute{% endblock %}
+{% block content %}
+{% include "components/hero.html" with eyebrow="Announcements" title="Notices" subtitle="Stay up to date with the latest institute announcements." %}
+
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-4">
+  {% for notice in notices %}
+  <div class="p-5 rounded-2xl border border-slate-100 shadow-sm">
+    <p class="text-xs text-gold font-semibold mb-1">{{ notice.published_at|date:"F d, Y" }}</p>
+    <h3 class="font-display text-lg text-navy font-semibold">{{ notice.title }}</h3>
+    <p class="text-sm text-ink/70 mt-2 whitespace-pre-line">{{ notice.body }}</p>
+  </div>
+  {% empty %}
+  <p class="text-ink/50 text-sm">No notices published yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}

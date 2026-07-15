@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Application Submitted - Premier Institute{% endblock %}
+{% block content %}
+<section class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+  <div class="w-16 h-16 rounded-full bg-gold/20 text-gold flex items-center justify-center mx-auto mb-6 text-3xl">&#10003;</div>
+  <h1 class="font-display text-2xl font-semibold text-navy">Application Submitted</h1>
+  <p class="text-ink/60 mt-3">Thank you for applying to Premier Institute. Our admissions team will contact you shortly regarding the next steps.</p>
+  <a href="{% url 'website:home' %}" class="inline-block mt-8 bg-navy hover:bg-navy-800 text-white font-semibold px-7 py-3 rounded-full transition">Back to Home</a>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "dashboards/dashboard_base.html" %}
+{% block title %}Student Overview{% endblock %}
+{% block page_title %}Welcome, {{ request.user.get_full_name|default:request.user.username }}{% endblock %}
+{% block dashboard_content %}
+<div class="grid sm:grid-cols-3 gap-5">
+  <a href="{% url 'students:profile' %}" class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-lg transition">
+    <h3 class="font-display text-navy font-semibold">My Profile</h3>
+    <p class="text-sm text-ink/60 mt-1">View your enrollment details.</p>
+  </a>
+  <a href="{% url 'students:attendance' %}" class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-lg transition">
+    <h3 class="font-display text-navy font-semibold">Attendance</h3>
+    <p class="text-sm text-ink/60 mt-1">Check your attendance record.</p>
+  </a>
+  <a href="{% url 'students:notices' %}" class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-lg transition">
+    <h3 class="font-display text-navy font-semibold">Notices</h3>
+    <p class="text-sm text-ink/60 mt-1">Read the latest announcements.</p>
+  </a>
+</div>
+{% endblock %}

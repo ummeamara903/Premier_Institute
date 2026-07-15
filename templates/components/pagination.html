@@ -1,0 +1,12 @@
+{% comment %} Usage: {% include "components/pagination.html" with page_obj=page_obj %} {% endcomment %}
+{% if page_obj and page_obj.paginator.num_pages > 1 %}
+<div class="flex items-center justify-center gap-2 mt-10">
+  {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}" class="px-4 py-2 rounded-full border border-navy/20 text-sm hover:bg-navy hover:text-white transition">Previous</a>
+  {% endif %}
+  <span class="px-4 py-2 text-sm text-ink/60">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}" class="px-4 py-2 rounded-full border border-navy/20 text-sm hover:bg-navy hover:text-white transition">Next</a>
+  {% endif %}
+</div>
+{% endif %}

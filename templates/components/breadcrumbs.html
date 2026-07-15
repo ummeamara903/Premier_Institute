@@ -1,0 +1,8 @@
+{% comment %} Usage: {% include "components/breadcrumbs.html" with crumbs=crumbs %} crumbs = list of (label, url|None) {% endcomment %}
+<nav class="text-xs text-ink/50 mb-4" aria-label="Breadcrumb">
+  <a href="{% url 'website:home' %}" class="hover:text-navy">Home</a>
+  {% for label, url in crumbs %}
+    <span class="mx-1">/</span>
+    {% if url %}<a href="{{ url }}" class="hover:text-navy">{{ label }}</a>{% else %}<span class="text-navy font-medium">{{ label }}</span>{% endif %}
+  {% endfor %}
+</nav>
