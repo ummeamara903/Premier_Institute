@@ -1,8 +1,7 @@
 {% load static %}
 
 <header class="sticky top-0 z-50 bg-navy shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
+<div class="max-w-screen-2xl mx-auto px-6 lg:px-10">
         <div class="flex items-center justify-between h-20">
 
             <!-- Logo -->
@@ -50,6 +49,9 @@
                 <a href="{% url 'gallery:list' %}" class="text-white hover:text-gold transition duration-300">
                     Gallery
                 </a>
+                {% comment %} <a href="{% url 'website:faqs' %}" class="text-white hover:text-gold transition duration-300">
+    FAQs
+</a> {% endcomment %}
 
                 <a href="{% url 'notices:list' %}" class="text-white hover:text-gold transition duration-300">
                     Notices
